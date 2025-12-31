@@ -429,10 +429,9 @@ namespace NetTopologySuite.IO
 
         private static IEnumerable<GpxTrackSegment> GenerateTrackSegments(MultiLineString lineStrings)
         {
-            var coord = new Coordinate();
-            foreach (LineString lineString in lineStrings)
+            foreach (LineString lineString in lineStrings.Geometries)
             {
-                yield return new GpxTrackSegment(waypoints: new ImmutableGpxWaypointTable(GenerateWaypoints(lineString, coord)),
+                yield return new GpxTrackSegment(waypoints: new ImmutableGpxWaypointTable(GenerateWaypoints(lineString)),
                                                  extensions: null);
             }
         }
